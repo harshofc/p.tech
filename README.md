@@ -2,226 +2,369 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For My Husband ❤️</title>
+<title>Parinda Study | Attendance</title>
+
 <style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- margin:0;font-family:Georgia,serif;
- background:linear-gradient(135deg,#fff0f5,#ffe0ec,#fff);
- color:#a83262;text-align:center;overflow-x:hidden;
+* {
+  box-sizing: border-box;
 }
-section{
- min-height:100vh;padding:65px 20px;
- display:flex;flex-direction:column;
- justify-content:center;align-items:center;
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5ff;
+  color: #172554;
 }
-.hero{min-height:100vh}
-h1{font-size:clamp(40px,9vw,70px);margin:15px}
-h2{font-size:32px}
-p{line-height:1.8;font-size:17px}
-button{
- background:#e75480;color:white;border:0;
- border-radius:30px;padding:14px 25px;
- font-size:16px;cursor:pointer;margin:10px;
- transition:.3s;
+
+header {
+  background: linear-gradient(135deg,#2563eb,#6366f1);
+  color: white;
+  text-align: center;
+  padding: 25px;
 }
-button:hover{background:#c83267;transform:scale(1.05)}
-.heart{font-size:45px;animation:beat 1s infinite}
-@keyframes beat{50%{transform:scale(1.3)}}
-.card{
- background:#ffffffd9;padding:28px;border-radius:25px;
- max-width:650px;width:100%;margin:20px auto;
- box-shadow:0 8px 30px #e7548030;
+
+header h1 {
+  margin: 0;
 }
-.cake{font-size:110px;margin:20px}
-#secret{display:none;font-size:22px;padding:20px}
-.float{
- position:fixed;bottom:-30px;
- animation:rise 6s linear forwards;
- pointer-events:none;z-index:10;
+
+.container {
+  max-width: 1000px;
+  margin: 25px auto;
+  padding: 15px;
 }
-@keyframes rise{
- to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+  gap: 15px;
 }
-.balloon{
- position:fixed;bottom:-100px;
- width:45px;height:58px;border-radius:50%;
- z-index:20;pointer-events:none;
- animation:fly 4s ease-out forwards;
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 3px 12px #0001;
 }
-@keyframes fly{
- to{transform:translateY(-120vh) rotate(20deg);opacity:0}
+
+.card h2 {
+  color: #2563eb;
+  margin: 5px;
 }
-.confetti{
- position:fixed;top:-20px;width:10px;height:14px;
- z-index:30;pointer-events:none;
- animation:fall 4s linear forwards;
+
+.panel {
+  background: white;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #0001;
 }
-@keyframes fall{
- to{transform:translateY(110vh) rotate(800deg)}
+
+input {
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  margin: 5px;
 }
-#partyMessage{
- display:none;font-size:26px;
- font-weight:bold;animation:beat 1s infinite;
+
+button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  color: white;
+  margin: 3px;
 }
-footer{padding:30px}
+
+.add { background: #2563eb; }
+.present { background: #16a34a; }
+.absent { background: #dc2626; }
+.delete { background: #64748b; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: center;
+}
+
+th {
+  background: #eff6ff;
+}
+
+.progress {
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#bar {
+  height: 100%;
+  width: 0%;
+  background: #16a34a;
+}
+
+@media(max-width:600px) {
+  table { font-size: 12px; }
+  th,td { padding: 7px 3px; }
+  button { padding: 7px; }
+}
 </style>
 </head>
+
 <body>
 
-<section class="hero" id="page1">
- <div class="heart">💗</div>
- <p>A LITTLE SURPRISE FOR YOU</p>
- <h1>Happy Birthday<br>My Husband ❤️</h1>
- <h2>My Baby, My Happiness ❤️</h2>
- <p>Made with endless love by your wife Ashi 💍</p>
- <button onclick="nextPage('page2')">
- Open Your Surprise 💌
- </button>
-</section>
+<header>
+  <h1>🐦 Parinda Study</h1>
+  <p>Student Attendance Management System</p>
+</header>
 
-<section id="page2">
- <h2>Hey My Husband! 🥹❤️</h2>
- <div class="card">
-  <div class="heart">💕</div>
-  <p>Today is not an ordinary day...</p>
-  <p>Because today, the most special person in my life was born!</p>
-  <p>Baby, this little world is just for you. Every word and every heart is filled with my love. 💗</p>
- </div>
- <button onclick="nextPage('page3')">Next Surprise 💗 ➜</button>
-</section>
+<div class="container">
 
-<section id="page3">
- <h2>🎂 Happy Birthday Baby!</h2>
- <div class="card">
-  <div class="cake" id="cake">🎂</div>
-  <p>Make a wish, my love!</p>
-  <button onclick="cutCake()">Cut The Cake 🎂❤️</button>
-  <p id="cakeMessage"></p>
-  <div id="partyMessage">🎉 HAPPY BIRTHDAY MY HUSBAND! 🎉</div>
- </div>
- <button onclick="nextPage('page4')">Next Surprise 💌 ➜</button>
-</section>
+<div class="stats">
 
-<section id="page4">
- <h2>💌 A Letter For My Husband</h2>
- <div class="card">
-  <div class="heart">💗</div>
-  <h3>Dear My Husband,</h3>
-  <p>
-   Happy Birthday, my love! ❤️
-   Aap meri life ka woh beautiful part ho
-   jise main kabhi khona nahi chahti.
-   Aapki smile meri favourite hai aur
-   aapka saath meri sabse khoobsurat feeling.
-  </p>
-  <p>
-   Main chahti hoon aapki life hamesha
-   khushiyon se bhari rahe. Aapke saare
-   dreams poore hon aur aap hamesha haste raho.
-  </p>
-  <p>
-   Har birthday par main aapke saath rahun
-   aur aapki har smile ki wajah banu.
-  </p>
-  <h3>Forever yours, Your Wife Ashi 💗</h3>
- </div>
- <button onclick="nextPage('page5')">One More Surprise 💍 ➜</button>
-</section>
+<div class="card">
+  <p>Total Students</p>
+  <h2 id="total">0</h2>
+</div>
 
-<section id="page5">
- <h2>💍 My Forever Promise</h2>
- <div class="card">
-  <div class="heart">❤️</div>
-  <p>I promise to stand beside you in every situation.</p>
-  <p>To celebrate your happiness, support your dreams and hold your hand through every chapter of life.</p>
-  <h3>Two Hearts, One Forever 💗</h3>
- </div>
- <button onclick="nextPage('page6')">Last Surprise 🎁 ➜</button>
-</section>
+<div class="card">
+  <p>Present Today</p>
+  <h2 id="presentCount">0</h2>
+</div>
 
-<section id="page6">
- <h2>🎁 One Last Surprise!</h2>
- <div class="card">
-  <p>Baby, I have something special to tell you...</p>
-  <button onclick="reveal()">Open Your Secret Message ❤️</button>
-  <div id="secret">
-   <div class="heart">🥹❤️</div>
-   You are my favourite person,
-   my happiest thought and my sweetest blessing.
-   <br><br>
-   I LOVE YOU SO MUCH, MY HUSBAND!
-   <br><br>
-   Forever & Always... 💗
-   <br><br>
-   Yours lovingly,<br>
-   YOUR WIFE ASHI 💋
-  </div>
- </div>
- <button onclick="nextPage('page1')">Watch Again ❤️</button>
-</section>
+<div class="card">
+  <p>Absent Today</p>
+  <h2 id="absentCount">0</h2>
+</div>
 
-<footer>
- Made with ❤️ by Ashi<br>
- For her one and only Husband 💍
-</footer>
+<div class="card">
+  <p>Attendance Rate</p>
+  <h2 id="rate">0%</h2>
+</div>
+
+</div>
+
+<div class="panel">
+
+<h3>Manage Attendance</h3>
+
+<input type="date" id="date">
+
+<br><br>
+
+<input type="text" id="studentName"
+placeholder="Enter Student Name">
+
+<button class="add" onclick="addStudent()">
++ Add Student
+</button>
+
+<br><br>
+
+<input type="text" id="search"
+placeholder="Search Student..."
+oninput="showStudents()">
+
+<table>
+
+<thead>
+<tr>
+<th>No.</th>
+<th>Student Name</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="studentList"></tbody>
+
+</table>
+
+<br>
+
+<h3>Attendance Progress</h3>
+
+<div class="progress">
+<div id="bar"></div>
+</div>
+
+<br>
+
+<button class="add" onclick="saveData()">
+Save Attendance
+</button>
+
+<button class="delete" onclick="resetToday()">
+Reset Today
+</button>
+
+</div>
+</div>
 
 <script>
-function nextPage(id){
- document.getElementById(id).scrollIntoView({
-  behavior:'smooth'
- });
+
+let students = JSON.parse(
+localStorage.getItem("parindaStudents")
+) || [];
+
+let selectedDate = document.getElementById("date");
+
+selectedDate.value = new Date().toLocaleDateString(
+"en-CA"
+);
+
+function saveData() {
+  localStorage.setItem(
+    "parindaStudents",
+    JSON.stringify(students)
+  );
+  alert("Attendance Saved Successfully!");
 }
 
-function hearts(){
- const h=document.createElement('div');
- h.className='float';
- h.innerHTML=['❤️','💗','💕','🌸','💖'][
-  Math.floor(Math.random()*5)
- ];
- h.style.left=Math.random()*100+'vw';
- h.style.fontSize=(15+Math.random()*25)+'px';
- document.body.appendChild(h);
- setTimeout(()=>h.remove(),6000);
-}
-setInterval(hearts,650);
+function addStudent() {
 
-function cutCake(){
- const cake=document.getElementById('cake');
- cake.innerHTML='🍰';
- document.getElementById('cakeMessage').innerHTML=
- 'Cake cut ho gaya! Lots of love, my Husband! ❤️';
- document.getElementById('partyMessage').style.display='block';
+  let name = document.getElementById("studentName").value.trim();
 
- const colors=['#ff4f91','#ffd43b','#9b72ff',
- '#42c9c0','#ff795e','#ffb6d9'];
+  if(name === "") {
+    alert("Please Enter Student Name");
+    return;
+  }
 
- for(let i=0;i<35;i++){
-  const b=document.createElement('div');
-  b.className='balloon';
-  b.style.left=Math.random()*100+'vw';
-  b.style.background=colors[i%colors.length];
-  b.style.animationDelay=Math.random()*2+'s';
-  document.body.appendChild(b);
-  setTimeout(()=>b.remove(),6500);
- }
+  students.push({
+    name: name,
+    attendance: {}
+  });
 
- for(let i=0;i<100;i++){
-  const c=document.createElement('div');
-  c.className='confetti';
-  c.style.left=Math.random()*100+'vw';
-  c.style.background=colors[i%colors.length];
-  c.style.animationDelay=Math.random()*2+'s';
-  document.body.appendChild(c);
-  setTimeout(()=>c.remove(),6000);
- }
+  document.getElementById("studentName").value = "";
+
+  saveSilent();
+  showStudents();
 }
 
-function reveal(){
- document.getElementById('secret').style.display='block';
- for(let i=0;i<25;i++)hearts();
+function markAttendance(index,status) {
+
+  let date = selectedDate.value;
+
+  students[index].attendance[date] = status;
+
+  saveSilent();
+  showStudents();
 }
+
+function deleteStudent(index) {
+
+  if(confirm("Delete this student?")) {
+    students.splice(index,1);
+    saveSilent();
+    showStudents();
+  }
+}
+
+function resetToday() {
+
+  if(confirm("Reset today's attendance?")) {
+
+    let date = selectedDate.value;
+
+    students.forEach(student => {
+      delete student.attendance[date];
+    });
+
+    saveSilent();
+    showStudents();
+  }
+}
+
+function saveSilent() {
+  localStorage.setItem(
+    "parindaStudents",
+    JSON.stringify(students)
+  );
+}
+
+function showStudents() {
+
+  let list = document.getElementById("studentList");
+  let search = document.getElementById("search").value.toLowerCase();
+
+  list.innerHTML = "";
+
+  let date = selectedDate.value;
+
+  let present = 0;
+  let absent = 0;
+
+  students.forEach((student,index) => {
+
+    let status = student.attendance[date] || "Not Marked";
+
+    if(status === "Present") present++;
+    if(status === "Absent") absent++;
+
+    if(!student.name.toLowerCase().includes(search)) return;
+
+    list.innerHTML += `
+    <tr>
+      <td>${index+1}</td>
+      <td>${escapeHTML(student.name)}</td>
+      <td>${status}</td>
+      <td>
+        <button class="present"
+        onclick="markAttendance(${index},'Present')">
+        Present
+        </button>
+
+        <button class="absent"
+        onclick="markAttendance(${index},'Absent')">
+        Absent
+        </button>
+
+        <button class="delete"
+        onclick="deleteStudent(${index})">
+        Delete
+        </button>
+      </td>
+    </tr>
+    `;
+  });
+
+  let total = students.length;
+  let marked = present + absent;
+  let percentage = marked ? Math.round(present/marked*100) : 0;
+
+  document.getElementById("total").innerText = total;
+  document.getElementById("presentCount").innerText = present;
+  document.getElementById("absentCount").innerText = absent;
+  document.getElementById("rate").innerText = percentage+"%";
+  document.getElementById("bar").style.width = percentage+"%";
+}
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, char => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[char]);
+}
+
+selectedDate.addEventListener("change",showStudents);
+
+document.getElementById("studentName")
+.addEventListener("keydown",function(e) {
+  if(e.key === "Enter") addStudent();
+});
+
+showStudents();
+
 </script>
 
 </body>
